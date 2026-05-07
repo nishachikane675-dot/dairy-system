@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dairy Farmer Dashboard</title>
+
+<style>
+body{
+  margin:0;
+  font-family:'Segoe UI', sans-serif;
+  background:linear-gradient(135deg,#dbeafe,#f0fdf4);
+}
+.header{
+  background:#1e3a8a;
+  color:white;
+  padding:15px;
+  text-align:center;
+  font-size:22px;
+  font-weight:bold;
+}
+.container{
+  max-width:1100px;
+  margin:auto;
+  padding:20px;
+}
+.tabs{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  margin-bottom:20px;
+}
+.tabs button{
+  padding:10px 25px;
+  border:none;
+  border-radius:25px;
+  background:#e5e7eb;
+  cursor:pointer;
+  transition:0.3s;
+}
+.tabs button:hover{
+  background:#c7d2fe;
+}
+.tabs button.active{
+  background:#2563eb;
+  color:white;
+  font-weight:bold;
+  transform:scale(1.05);
+}
+.card{
+  background:white;
+  padding:20px;
+  border-radius:15px;
+  margin-top:10px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.1);
+  animation: fadeIn 0.5s ease-in-out;
+}
+@keyframes fadeIn{
+  from {opacity:0; transform: translateY(10px);}
+  to {opacity:1; transform: translateY(0);}
+}
+.overview-grid{
+  display:flex;
+  gap:20px;
+  flex-wrap:wrap;
+}
+.box{
+  flex:1;
+  min-width:150px;
+  padding:30px;
+  border-radius:15px;
+  text-align:center;
+  color:white;
+  font-size:20px;
+  background:linear-gradient(135deg,#2563eb,#60a5fa);
+  transition:0.3s;
+}
+.box:hover{
+  transform:scale(1.05);
+}
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin-top:15px;
+  opacity:0;
+  animation: fadeTable 0.5s forwards;
+}
+@keyframes fadeTable{
+  to{opacity:1;}
+}
+th{
+  background:#2563eb;
+  color:white;
+}
+th,td{
+  padding:10px;
+  border:1px solid #ddd;
+  text-align:center;
+}
+.btn{
+  padding:8px 12px;
+  border:none;
+  border-radius:5px;
+  background:#2563eb;
+  color:white;
+  cursor:pointer;
+  transition:0.3s;
+}
+.btn:hover{
+  background:#1e40af;
+}
+.modal{
+  display:none;
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.5);
+  animation: modalFade 0.3s;
+}
+@keyframes modalFade{
+  from{opacity:0;}
+  to{opacity:1;}
+}
+.modal-content{
+  background:white;
+  width:320px;
+  padding:20px;
+  margin:100px auto;
+  border-radius:10px;
+  transform:translateY(-20px);
+  animation: slideDown 0.3s forwards;
+}
+@keyframes slideDown{
+  from{transform:translateY(-20px);}
+  to{transform:translateY(0);}
+}
+input{
+  width:100%;
+  padding:8px;
+  margin-bottom:10px;
+  border-radius:5px;
+  border:1px solid #ccc;
+}
+.section{display:none;}
+.payment-card{
+  background:linear-gradient(135deg,#d9f99d,#bef264);
+  padding:15px;
+  border-radius:12px;
+  margin:10px 0;
+}
+.profile-item{
+  margin:10px 0;
+  font-size:18px;
+}
+.payment-card{
+    padding:15px;
+    border-radius:12px;
+    margin:10px 0;
+    color:white;
+    transition:0.3s;
+}
+.payment-today{background:#4ade80;}       /* green */
+.payment-upcoming{background:#facc15;color:black;} /* yellow */
+.payment-past{background:#60a5fa;}       /* blue */
+</style>
+</head>
+<body>
+
+<div class="header">🥛 Dairy Farmer Dashboard</div>
+
+<div class="container">
+
+  <div class="tabs">
+    <button onclick="showTab('overview',this)" class="active">Overview</button>
+    <button onclick="showTab('collections',this)">Collections</button>
+    <button onclick="showTab('payments',this)">Payments</button>
+    <button onclick="showTab('profile',this)">Profile</button>
+  </div>
+
+  <!-- OVERVIEW -->
+  <div id="overview" class="section card" style="display:block;">
+    <div class="overview-grid">
+      <div class="box">
+        <h2 id="totalMilk">0 L</h2>
+        <p>Total Milk</p>
+      </div>
+      <div class="box">
+        <h2 id="avgFat">0%</h2>
+        <p>Average Fat</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- COLLECTION -->
+  <div id="collections" class="section card">
+    <button class="btn" onclick="openModal()">+ Add Collection</button>
+    <table>
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Time</th>
+          <th>Quantity</th>
+          <th>Fat</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="collectionsTableBody"></tbody>
+    </table>
+  </div>
+
+
+  <!-- PAYMENT -->
+<div id="payments" class="section card">
+    <button class="btn" onclick="openPaymentModal()">+ Add Payment</button>
+    <h3>Payments Received</h3>
+    <div id="paymentsContainer"></div>
+</div>
+
+<!-- ADD PAYMENT MODAL -->
+<div class="modal" id="paymentModal">
+    <div class="modal-content">
+        <h3>Add Payment</h3>
+        <form id="paymentForm">
+            <input type="number" name="amount" placeholder="Amount (₹)" required>
+            <input type="date" name="paymentDate" required>
+            <button type="submit" class="btn">Save</button>
+            <button type="button" class="btn" onclick="closePaymentModal()">Cancel</button>
+        </form>
+    </div>
+</div>
+
+  <!-- PROFILE -->
+  <div id="profile" class="section card">
+    <h3>Farmer Profile</h3>
+    <div id="profileContainer"></div>
+  </div>
+
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <h3>Add Collection</h3>
+    <form id="form">
+      <input type="date" name="collectionDate" required>
+      <input type="time" name="collectionTime" required>
+      <input type="number" name="collectionQuantity" placeholder="Quantity (L)" required>
+      <input type="number" name="collectionFat" placeholder="Fat (%)" required>
+      <button type="submit" class="btn">Save</button>
+      <button type="button" class="btn" onclick="closeModal()">Cancel</button>
+    </form>
+  </div>
+</div>
+<script>
+// TAB SWITCH
+function showTab(tab,el){
+  document.querySelectorAll(".section").forEach(s=>s.style.display="none");
+  document.getElementById(tab).style.display="block";
+  document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
+  el.classList.add("active");
+}
+
+// MODAL
+function openModal(){document.getElementById("modal").style.display="block";}
+function closeModal(){document.getElementById("modal").style.display="none";}
+
+// PAGE LOAD
+window.onload = function(){
+  loadOverview();
+  loadCollections();
+  loadPayments();
+  loadProfile();
+
+  // FORM SUBMIT – <=== REPLACED BLOCK HERE
+  document.getElementById("form").addEventListener("submit", function(e){
+      e.preventDefault();
+
+      // Convert form data to URL-encoded string
+      let formData = new FormData(this);
+      let params = new URLSearchParams();
+      for(let pair of formData){
+          params.append(pair[0], pair[1]);
+      }
+
+      // Send to servlet
+      fetch("FarmerCollectionServlet", {
+          method: "POST",
+          headers: {
+              "Content-Type": "application/x-www-form-urlencoded"
+          },
+          body: params
+      })
+      .then(res => res.text())
+      .then(msg => {
+          alert(msg);  // Shows SUCCESS or error message from servlet
+          if(msg.includes("SUCCESS")){
+              loadCollections(); // reload table
+              loadOverview();    // update overview
+              closeModal();      // close modal
+              this.reset();      // clear form
+          }
+      })
+      .catch(err => {
+          console.error("Fetch error:", err);
+          alert("Network or server error");
+      });
+  });
+};
+
+// OVERVIEW
+function loadOverview(){
+  fetch("FarmerOverviewServlet")
+  .then(res=>res.text())
+  .then(data=>{
+    let [total,avg]=data.split(",");
+    document.getElementById("totalMilk").innerText=total+" L";
+    document.getElementById("avgFat").innerText=avg+"%";
+  });
+}
+
+// COLLECTIONS
+function loadCollections(){
+  fetch("FarmerCollectionsServlet")
+  .then(res=>res.text())
+  .then(data=>{
+    document.getElementById("collectionsTableBody").innerHTML=data;
+  });
+}
+function deleteCollection(id){
+  if(confirm("Delete this record?")){
+    fetch("DeleteCollectionServlet?id="+id)
+    .then(()=>{loadCollections(); loadOverview();});
+  }
+}
+
+// PAYMENTS
+// PAYMENT MODAL
+function openPaymentModal(){ document.getElementById("paymentModal").style.display="block"; }
+function closePaymentModal(){ document.getElementById("paymentModal").style.display="none"; }
+
+// ADD PAYMENT FORM SUBMIT
+document.getElementById("paymentForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    let formData = new FormData(this);
+    let params = new URLSearchParams();
+    for(let pair of formData){ params.append(pair[0], pair[1]); }
+
+    fetch("AddPaymentServlet", {
+        method:"POST",
+        headers: { "Content-Type":"application/x-www-form-urlencoded" },
+        body: params
+    })
+    .then(res=>res.text())
+    .then(msg=>{
+        alert(msg);
+        if(msg.includes("SUCCESS")){
+            loadPayments();       // refresh payments
+            closePaymentModal();  // close modal
+            this.reset();         // clear form
+        }
+    })
+    .catch(err => console.error(err));
+});
+
+// PROFILE
+function loadProfile(){
+  fetch("FarmerProfileServlet")
+  .then(res=>res.text())
+  .then(data=>{
+    document.getElementById("profileContainer").innerHTML=data.replace(/\n/g,"<br>");
+  });
+}
+function loadPayments(){
+    fetch("FarmerPaymentServlet")
+    .then(res=>res.text())
+    .then(html=>{
+        document.getElementById("paymentsContainer").innerHTML = html;
+    })
+    .catch(err => console.error(err));
+}
+</script>
+</body>
+</html>

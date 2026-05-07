@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dairy Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background: #f3f4f6;
+            line-height: 1.6;
+        }
+        /* NAVBAR */
+        
+        .navbar {
+            background: #1e3a8a;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 60px;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .navbar ul {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+        
+        .navbar a {
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .navbar a:hover {
+            color: #22c55e;
+        }
+        
+        .btn-login {
+            background: #22c55e;
+            padding: 8px 18px;
+            border-radius: 6px;
+            transition: background 0.3s;
+        }
+        
+        .btn-login:hover {
+            background: #16a34a;
+        }
+        /* HERO */
+        
+        .hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            padding-top: 80px;
+            /* Account for fixed navbar */
+            overflow: hidden;
+        }
+        
+        .hero video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        .hero-content h1 {
+            font-size: 45px;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        .hero-content p {
+            margin-bottom: 25px;
+            font-size: 18px;
+            animation: fadeInUp 1s ease-out 0.5s both;
+        }
+        
+        .btn-primary {
+            background: #22c55e;
+            padding: 12px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            transition: all 0.3s;
+            animation: fadeInUp 1s ease-out 1s both;
+        }
+        
+        .btn-primary:hover {
+            background: #16a34a;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(34, 197, 94, 0.4);
+        }
+        /* FEATURES */
+        
+        .features {
+            padding: 70px 60px;
+            text-align: center;
+            background: white;
+        }
+        
+        .features h2 {
+            margin-bottom: 40px;
+            color: #1e3a8a;
+            font-size: 36px;
+        }
+        
+        .feature-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .card {
+            background: white;
+            padding: 25px;
+            width: 250px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: #22c55e;
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .card i {
+            font-size: 40px;
+            color: #22c55e;
+            margin-bottom: 15px;
+        }
+        /* STATS */
+        
+        .stats {
+            background: #1e3a8a;
+            color: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 50px 0;
+            flex-wrap: wrap;
+        }
+        
+        .stat-box {
+            text-align: center;
+            margin: 20px;
+        }
+        
+        .stat-box h3 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            animation: countUp 2s ease-out;
+        }
+        /* FOOTER */
+        
+        footer {
+            background: #111827;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+        /* ANIMATIONS */
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes countUp {
+            from {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        /* RESPONSIVE */
+        
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 15px 20px;
+                flex-direction: column;
+            }
+            .navbar ul {
+                margin-top: 10px;
+                gap: 15px;
+            }
+            .hero-content h1 {
+                font-size: 32px;
+            }
+            .hero-content p {
+                font-size: 16px;
+            }
+            .features {
+                padding: 50px 20px;
+            }
+            .feature-container {
+                gap: 20px;
+            }
+            .card {
+                width: 100%;
+                max-width: 300px;
+            }
+            .stats {
+                flex-direction: column;
+                padding: 30px 0;
+            }
+            .stat-box {
+                margin: 10px 0;
+            }
+        }
+    </style>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">🐄 DairyNS</div>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="login.html" class="btn-login">Login</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="hero">
+        <video autoplay muted loop>
+            <source src="https://cdn.pixabay.com/video/2021/08/15/85146-587630751_large.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <div class="hero-content">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">Welcome to DAIRY</h1>
+            <p class="text-lg md:text-xl mb-6 max-w-2xl mx-auto">Efficiently manage milk collection, farmers, transport and processing units with our advanced platform.</p>
+            <a href="login.html" class="btn-primary inline-block">Get Started</a>
+        </div>
+    </section>
+
+    <!-- FEATURES SECTION -->
+    <section id="features" class="features">
+        <h2>Our Key Features</h2>
+        <div class="feature-container">
+            <div class="card">
+                <i class="fas fa-cow"></i>
+                <h3>Milk Collection</h3>
+                <p>Track daily milk collection with fat & SNF analysis in real-time.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-users"></i>
+                <h3>Farmer Management</h3>
+                <p>Manage farmer records, payments & supply history seamlessly.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-truck"></i>
+                <h3>Transport System</h3>
+                <p>Monitor vehicle routes & delivery status in real time.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-industry"></i>
+                <h3>Processing Unit</h3>
+                <p>Track milk processing & product distribution easily.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS SECTION -->
+    <section class="stats">
+        <div class="stat-box">
+            <h3 id="farmers-count">250+</h3>
+            <p>Farmers</p>
+        </div>
+        <div class="stat-box">
+            <h3 id="collection-count">5,000L</h3>
+            <p>Daily Collection</p>
+        </div>
+        <div class="stat-box">
+            <h3 id="vehicles-count">15</h3>
+            <p>Vehicles</p>
+        </div>
+        <div class="stat-box">
+            <h3 id="revenue-count">₹1,20,000</h3>
+            <p>Monthly Revenue</p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="contact">
+        <p>© 2026 Dairy Management System | Designed by You 💙 | <a href="mailto:contact@dairyms.com" style="color: #22c55e;">Contact Us</a></p>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Parallax effect for hero video
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const video = document.querySelector('.hero video');
+            if (video) {
+                video.style.transform = `translateY(${scrolled * 0.3}px)`;
+            }
+        });
+
+        // Placeholder for database integration
+        // In the future, replace the hardcoded stats with data from your backend API
+        // Example:
+        // fetch('/api/stats')
+        //     .then(response => response.json())
+        //     .then(data => {
+        //         document.getElementById('farmers-count').textContent = data.farmers + '+';
+        //         document.getElementById('collection-count').textContent = data.collection + 'L';
+        //         document.getElementById('vehicles-count').textContent = data.vehicles;
+        //         document.getElementById('revenue-count').textContent = '₹' + data.revenue;
+        //     });
+
+        // Animation on scroll
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationPlayState = 'running';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.card, .stat-box').forEach(el => {
+            el.style.animationPlayState = 'paused';
+            observer.observe(el);
+        });
+
+        // Video loading handler
+        const heroVideo = document.querySelector('.hero video');
+        if (heroVideo) {
+            heroVideo.addEventListener('loadeddata', () => {
+                console.log('Video loaded successfully');
+            });
+            heroVideo.addEventListener('error', () => {
+                console.log('Video failed to load');
+                // Fallback to image background
+                document.querySelector('.hero').style.background = 'linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url("../images/farm.jpg")';
+                document.querySelector('.hero').style.backgroundSize = 'cover';
+                document.querySelector('.hero').style.backgroundPosition = 'center';
+            });
+        }
+    </script>
+</body>
+
+</html>

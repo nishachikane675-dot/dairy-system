@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Transport Dashboard</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+body{margin:0;font-family:Arial;background:#eef2f7;}
+
+.navbar{
+background:#2b4cb8;color:white;padding:15px;
+}
+
+.menu{
+display:flex;gap:10px;justify-content:center;
+background:white;padding:10px;
+}
+
+.menu button{
+padding:10px 20px;border:none;background:#ccc;cursor:pointer;
+}
+.menu button.active{background:#2b4cb8;color:white;}
+
+.section{display:none;}
+.show{display:block;}
+
+.cards{display:flex;justify-content:space-around;margin:20px;}
+
+.card{
+background:white;padding:20px;width:25%;
+text-align:center;border-radius:10px;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+.container{display:flex;justify-content:space-around;margin:20px;}
+
+.box{width:45%;background:white;padding:20px;border-radius:10px;}
+
+input,select{
+width:100%;padding:8px;margin:5px 0;
+border:1px solid #ccc;border-radius:5px;
+}
+
+label{
+font-weight:bold;
+margin-top:8px;
+display:block;
+}
+
+button.save{
+width:100%;padding:10px;background:#2b4cb8;color:white;border:none;
+margin-top:10px;
+}
+
+table{width:100%;border-collapse:collapse;margin-top:10px;}
+
+th{
+background:#2b4cb8;color:white;padding:10px;
+}
+
+td{
+padding:10px;border-bottom:1px solid #ccc;text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+<h2><i class="fa fa-truck"></i> Transport Dashboard</h2>
+</div>
+
+<div class="menu">
+<button class="active" onclick="showSection('overview',this)">Overview</button>
+<button onclick="showSection('vehicle',this)">Vehicle</button>
+<button onclick="showSection('route',this)">Route</button>
+<button onclick="showSection('delivery',this)">Delivery</button>
+</div>
+
+<!-- OVERVIEW -->
+<div id="overview" class="section show">
+<div class="cards">
+<div class="card"><h3>Vehicles</h3><h2 id="vCount">0</h2></div>
+<div class="card"><h3>Routes</h3><h2 id="rCount">0</h2></div>
+<div class="card"><h3>Deliveries</h3><h2 id="dCount">0</h2></div>
+</div>
+</div>
+
+<!-- VEHICLE -->
+<div id="vehicle" class="section">
+<div class="container">
+
+<div class="box">
+<h3>Add Vehicle</h3>
+<form id="vehicleForm">
+
+<label>Vehicle No</label>
+<input name="vehicleNo" required>
+
+<label>Type</label>
+<input name="type">
+
+<label>Capacity</label>
+<input name="capacity">
+
+<label>Driver Name</label>
+<input name="driverName">
+
+<label>Phone</label>
+<input name="phone">
+
+<label>Status</label>
+<select name="status">
+<option value="Active">Active</option>
+<option value="Maintenance">Maintenance</option>
+</select>
+
+<button class="save">Save</button>
+</form>
+</div>
+
+<div class="box">
+<h3>Vehicle List</h3>
+<table>
+<thead>
+<tr>
+<th>Vehicle No</th>
+<th>Type</th>
+<th>Capacity</th>
+<th>Driver</th>
+<th>Phone</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody id="vehicleData"></tbody>
+</table>
+</div>
+
+</div>
+</div>
+
+<!-- ROUTE -->
+<div id="route" class="section">
+<div class="container">
+
+<div class="box">
+<h3>Add Route</h3>
+<form id="routeForm">
+
+<label>Route Name</label>
+<input name="routeName" required>
+
+<label>Origin</label>
+<input name="origin">
+
+<label>Destination</label>
+<input name="destination">
+
+<label>Distance</label>
+<input name="distance">
+
+<label>Time</label>
+<input name="time">
+
+<label>Frequency</label>
+<select name="frequency">
+<option>Daily</option>
+<option>Weekly</option>
+</select>
+
+<button class="save">Save</button>
+</form>
+</div>
+
+<div class="box">
+<h3>Route List</h3>
+<table>
+<thead>
+<tr>
+<th>Route</th>
+<th>Origin</th>
+<th>Destination</th>
+<th>Distance</th>
+<th>Time</th>
+<th>Frequency</th>
+</tr>
+</thead>
+<tbody id="routeData"></tbody>
+</table>
+</div>
+
+</div>
+</div>
+
+<!-- DELIVERY -->
+<div id="delivery" class="section">
+<div class="container">
+
+<div class="box">
+<h3>Add Delivery</h3>
+<form id="deliveryForm">
+
+<label>Delivery Date</label>
+<input type="date" name="deliveryDate" required>
+
+<label>Vehicle</label>
+<input name="vehicle">
+
+<label>Route</label>
+<input name="route">
+
+<label>Quantity</label>
+<input name="quantity">
+
+<label>Customer Name</label>
+<input name="customerName">
+
+<label>Address</label>
+<input name="address">
+
+<label>Status</label>
+<select name="status">
+<option>Pending</option>
+<option>Completed</option>
+</select>
+
+<button class="save">Save</button>
+</form>
+</div>
+
+<div class="box">
+<h3>Delivery List</h3>
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Vehicle</th>
+<th>Route</th>
+<th>Quantity</th>
+<th>Customer</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody id="deliveryData"></tbody>
+</table>
+</div>
+
+</div>
+</div>
+
+<script>
+
+
+//===== NAVIGATION =====
+function showSection(id, btn) {
+ document.querySelectorAll('.section').forEach(s => s.classList.remove('show'));
+ document.getElementById(id).classList.add('show');
+
+ document.querySelectorAll('.menu button').forEach(b => b.classList.remove('active'));
+ btn.classList.add('active');
+}
+
+
+//===== COMMON SEND FUNCTION =====
+function sendData(url, form, loadFunc) {
+ let data = new URLSearchParams(new FormData(form));
+
+ fetch(url, {
+     method: "POST",
+     headers: { "Content-Type": "application/x-www-form-urlencoded" },
+     body: data
+ })
+ .then(r => r.text())
+ .then(msg => {
+     alert(msg);
+     loadFunc();
+     loadOverview();
+     form.reset();
+ })
+ .catch(err => console.error("Error:", err));
+}
+
+
+//===== VEHICLE =====
+document.getElementById("vehicleForm").onsubmit = e => {
+ e.preventDefault();
+ sendData("TransportVehicleServlet", e.target, loadVehicle);
+};
+
+function loadVehicle() {
+ fetch("TransportFetchVehicleServlet")
+     .then(r => r.text())
+     .then(d => document.getElementById("vehicleData").innerHTML = d)
+     .catch(err => console.error("Error loading vehicles:", err));
+}
+
+
+//===== ROUTE =====
+document.getElementById("routeForm").onsubmit = e => {
+ e.preventDefault();
+ sendData("TransportRouteServlet", e.target, loadRoute);
+};
+
+function loadRoute() {
+ fetch("TransportFetchRouteServlet")
+     .then(r => r.text())
+     .then(d => document.getElementById("routeData").innerHTML = d)
+     .catch(err => console.error("Error loading routes:", err));
+}
+
+
+//===== DELIVERY =====
+document.getElementById("deliveryForm").onsubmit = e => {
+ e.preventDefault();
+ sendData("TransportDeliveryServlet", e.target, loadDelivery);
+};
+
+function loadDelivery() {
+ fetch("TransportFetchDeliveryServlet")
+     .then(r => r.text())
+     .then(d => document.getElementById("deliveryData").innerHTML = d)
+     .catch(err => console.error("Error loading deliveries:", err));
+}
+
+
+//===== OVERVIEW COUNTS =====
+function loadOverview() {
+ fetch("TransportFetchVehicleServlet")
+     .then(r => r.text())
+     .then(d => document.getElementById("vCount").innerText = (d.match(/<tr>/g) || []).length)
+     .catch(err => console.error("Error loading vehicle count:", err));
+
+ fetch("TransportFetchRouteServlet")
+     .then(r => r.text())
+     .then(d => document.getElementById("rCount").innerText = (d.match(/<tr>/g) || []).length)
+     .catch(err => console.error("Error loading route count:", err));
+
+ fetch("TransportFetchDeliveryServlet")
+     .then(r => r.text())
+     .then(d => document.getElementById("dCount").innerText = (d.match(/<tr>/g) || []).length)
+     .catch(err => console.error("Error loading delivery count:", err));
+}
+
+
+//===== INITIAL LOAD =====
+window.onload = function() {
+ loadVehicle();
+ loadRoute();
+ loadDelivery();
+ loadOverview();
+};
+
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DairyMS Login</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+height:100vh;
+background: linear-gradient(135deg,#4f46e5,#06b6d4);
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+/* Glass card */
+.login-container{
+background: rgba(255,255,255,0.1);
+backdrop-filter: blur(15px);
+padding:40px;
+border-radius:20px;
+width:350px;
+box-shadow:0 8px 32px rgba(0,0,0,0.3);
+color:white;
+}
+
+h2{
+text-align:center;
+margin-bottom:10px;
+font-weight:600;
+}
+
+p{
+text-align:center;
+margin-bottom:25px;
+font-size:14px;
+opacity:0.8;
+}
+
+/* Input fields */
+.input-group{
+margin-bottom:18px;
+}
+
+input, select{
+width:100%;
+padding:12px;
+border:none;
+border-radius:8px;
+outline:none;
+font-size:14px;
+}
+
+/* Button */
+button{
+width:100%;
+padding:12px;
+border:none;
+border-radius:8px;
+background:#22c55e;
+color:white;
+font-size:16px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:#16a34a;
+transform:scale(1.03);
+}
+
+/* Error message */
+.error{
+color:#ff4d4d;
+text-align:center;
+margin-bottom:10px;
+font-size:14px;
+}
+
+/* Small animation */
+.login-container{
+animation:fadeIn 0.8s ease-in-out;
+}
+
+@keyframes fadeIn{
+from{opacity:0; transform:translateY(20px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="login-container">
+
+<h2>DairyNS Login</h2>
+<p>Access your dashboard</p>
+
+<!-- Error Message -->
+<div class="error" id="errorMsg"></div>
+
+<form action="LoginServlet" method="post">
+
+<div class="input-group">
+<input type="email" name="email" placeholder="Enter Email" required>
+</div>
+
+<div class="input-group">
+<input type="password" name="password" placeholder="Enter Password" required>
+</div>
+
+<div class="input-group">
+<select name="role" required>
+<option value="">Select Role</option>
+<option value="admin">Admin</option>
+<option value="farmer">Farmer</option>
+<option value="collection">Collection Staff</option>
+<option value="transport">Transport Manager</option>
+<option value="processing">Processing Unit</option>
+</select>
+</div>
+
+<button type="submit">Login</button>
+
+</form>
+
+</div>
+
+<script>
+
+// Show error from URL
+const params = new URLSearchParams(window.location.search);
+const error = params.get("error");
+
+if(error === "invalid"){
+document.getElementById("errorMsg").innerText = "Invalid Email or Password";
+}
+if(error === "role"){
+document.getElementById("errorMsg").innerText = "Please select correct role";
+}
+if(error === "server"){
+document.getElementById("errorMsg").innerText = "Server Error. Try again!";
+}
+
+</script>
+
+</body>
+</html>
